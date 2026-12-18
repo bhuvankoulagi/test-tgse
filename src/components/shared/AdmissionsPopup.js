@@ -3,34 +3,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { REGISTRATION_FORM_URL } from '@/lib/registration';
 
-const STORAGE_KEY = 'tgse-admissions-popup-shown';
-
 const AdmissionsPopup = () => {
   const [open, setOpen] = useState(false);
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const lastFocused = useRef(null);
 
-  // Open once per browser session, and only in the browser: nothing is
-  // rendered on the server, so the popup never hides content from crawlers.
+  // Opens on every page load. It runs in the browser only, so nothing is
+  // rendered on the server and the popup never hides content from crawlers.
   useEffect(() => {
-    let alreadyShown = false;
-    try {
-      alreadyShown = window.sessionStorage.getItem(STORAGE_KEY) === '1';
-    } catch (error) {
-      alreadyShown = false;
-    }
-
-    if (alreadyShown) return;
-
     lastFocused.current = document.activeElement;
     setOpen(true);
-
-    try {
-      window.sessionStorage.setItem(STORAGE_KEY, '1');
-    } catch (error) {
-      // Private modes can refuse storage; the popup still works without it.
-    }
   }, []);
 
   const close = () => setOpen(false);
