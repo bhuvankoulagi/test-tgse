@@ -2,6 +2,15 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Gallery from '../../components/gallery/Gallery';
 import PageHero from '@/components/shared/PageHero';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'School Gallery | TGSE, Dharwad',
+  description:
+    'Photographs from The Global School of Excellence in Dharwad: classroom projects, stage events, sports and everyday campus life.',
+  path: '/gallery',
+  imageAlt: 'Students at The Global School of Excellence, Dharwad',
+});
 
 export default function GalleryPage() {
     return (
