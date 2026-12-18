@@ -70,10 +70,11 @@ const Navbar = () => {
             <Link href="/academics" className={getLinkClasses('/academics')}>Academics</Link>
             <Link href="/gallery" className={getLinkClasses('/gallery')}>Gallery</Link>
             <Link href="/admissions" className={getLinkClasses('/admissions')}>Admissions</Link>
+            <Link href="/vacation-classes" className={getLinkClasses('/vacation-classes')}>Vacation Classes</Link>
             <Link href="/contact" className={getLinkClasses('/contact')}>Contact</Link>
           </div>
 
-          <Link href="/admissions" className="bg-[#5D1528] text-white px-6 py-2 rounded hover:bg-[#4a1120] transition shadow-md whitespace-nowrap">
+          <Link href="/admissions" className="hidden lg:inline-block bg-[#5D1528] text-white px-6 py-2 rounded hover:bg-[#4a1120] transition shadow-md whitespace-nowrap">
             Apply Now
           </Link>
         </div>
@@ -98,6 +99,7 @@ const Navbar = () => {
           <Link href="/academics" onClick={() => setIsMenuOpen(false)} className={`py-3 border-b border-gray-50 text-lg ${isActive('/academics') ? 'text-[#5D1528] font-bold' : 'text-gray-700 font-medium'}`}>Academics</Link>
           <Link href="/gallery" onClick={() => setIsMenuOpen(false)} className={`py-3 border-b border-gray-50 text-lg ${isActive('/gallery') ? 'text-[#5D1528] font-bold' : 'text-gray-700 font-medium'}`}>Gallery</Link>
           <Link href="/admissions" onClick={() => setIsMenuOpen(false)} className={`py-3 border-b border-gray-50 text-lg ${isActive('/admissions') ? 'text-[#5D1528] font-bold' : 'text-gray-700 font-medium'}`}>Admissions</Link>
+          <Link href="/vacation-classes" onClick={() => setIsMenuOpen(false)} className={`py-3 border-b border-gray-50 text-lg ${isActive('/vacation-classes') ? 'text-[#5D1528] font-bold' : 'text-gray-700 font-medium'}`}>Vacation Classes</Link>
           <Link href="/contact" onClick={() => setIsMenuOpen(false)} className={`py-3 border-b border-gray-50 text-lg ${isActive('/contact') ? 'text-[#5D1528] font-bold' : 'text-gray-700 font-medium'}`}>Contact</Link>
 
           <Link href="/admissions" onClick={() => setIsMenuOpen(false)} className="bg-[#5D1528] text-white text-center py-3 rounded-xl mt-4 text-lg font-bold shadow-lg">
