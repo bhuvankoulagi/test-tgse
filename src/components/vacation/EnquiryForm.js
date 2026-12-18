@@ -4,10 +4,38 @@ import React, { useState } from 'react';
 import { REGISTRATION_FORM_URL } from '@/lib/registration';
 
 // Short enquiry form for the vacation classes landing page.
-// Posts to Netlify Forms: the form name below must match the hidden form-name field,
-// and the markup must exist in the prerendered HTML for Netlify to register it.
+//
+// Submissions go straight into the school's Google Form responses, the same
+// place the "Open the Google Form" link sends people. The form posts to the
+// published form's formResponse endpoint with the field ids read from that
+// form, so there is one source of truth for leads.
+//
+// The Google Form marks all seven of its questions required, so the page sends
+// a value for every one of them. Two of those it has to ask the parent for
+// (whether the child is already at TGSE, and the previous school); the second
+// grade question is derived from the grade picked here.
 
-const FORM_NAME = 'vacation-enquiry';
+const GOOGLE_FORM_ACTION =
+  'https://docs.google.com/forms/d/e/1FAIpQLSdbkoBr8N_OoyAg3tZsMxZYLCvLWZ-njNumsbt9b17bWLJqcw/formResponse';
+
+const ENTRY = {
+  studentName: 'entry.714668772', // Student's full name
+  currentGrade: 'entry.911198442', // Current Grade (2026-27): 5th-9th
+  atTgse: 'entry.507325655', // Is the student currently at TGSE? Yes / No
+  previousSchool: 'entry.134197751', // Name of the previous school or coaching classes
+  parentName: 'entry.1930031413', // Parent/Guardian name
+  phone: 'entry.1118477859', // Phone number (10 digits)
+  classGrade: 'entry.2008431520', // Which grade do you want vacation classes for? 6th-10th
+};
+
+// The classes run for Grade 6 to 10, so the grade a child is in now runs 5th to 9th.
+const GRADES_NOW = [
+  { value: '5th', label: '5th', classGrade: '6th' },
+  { value: '6th', label: '6th', classGrade: '7th' },
+  { value: '7th', label: '7th', classGrade: '8th' },
+  { value: '8th', label: '8th', classGrade: '9th' },
+  { value: '9th', label: '9th', classGrade: '10th' },
+];
 
 const phones = [
   { display: '95910 43381', tel: '+919591043381' },
@@ -20,6 +48,14 @@ const fieldClass =
   'w-full rounded-xl border border-[#5D1528]/15 bg-white px-4 py-3 text-[#2a1119] placeholder:text-gray-400 focus:border-[#5D1528] focus:outline-none focus:ring-2 focus:ring-[#F3D03E]/60 transition';
 const labelClass = 'block text-sm font-bold text-[#5D1528] mb-1.5';
 
+// The Google Form checks for a 10 digit number, so normalise before sending.
+const tenDigits = (raw) => {
+  const digits = String(raw || '').replace(/\D/g, '');
+  if (digits.length === 12 && digits.startsWith('91')) return digits.slice(2);
+  if (digits.length === 11 && digits.startsWith('0')) return digits.slice(1);
+  return digits;
+};
+
 const EnquiryForm = () => {
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
   const [savedPhone, setSavedPhone] = useState('');
@@ -28,16 +64,39 @@ const EnquiryForm = () => {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+    const phone = tenDigits(data.get('phone'));
+    const gradeNow = GRADES_NOW.find((grade) => grade.value === data.get('current-grade'));
+    const atTgse = String(data.get('at-tgse') || '');
+
+    if (!phone || phone.length !== 10 || !gradeNow || !atTgse) {
+      setStatus('error');
+      return;
+    }
+
+    const previousSchool = String(data.get('previous-school') || '').trim();
+    const payload = new URLSearchParams({
+      [ENTRY.parentName]: String(data.get('parent-name') || '').trim(),
+      [ENTRY.phone]: phone,
+      [ENTRY.studentName]: String(data.get('student-name') || '').trim(),
+      [ENTRY.currentGrade]: gradeNow.value,
+      [ENTRY.classGrade]: gradeNow.classGrade,
+      [ENTRY.atTgse]: atTgse,
+      [ENTRY.previousSchool]:
+        previousSchool || (atTgse === 'Yes' ? 'Not applicable, already at TGSE' : 'Not provided'),
+    });
+
     setStatus('sending');
 
     try {
-      const response = await fetch('/', {
+      // no-cors keeps the page where it is: Google's answer is opaque to us,
+      // so the inputs are validated above to match what the form accepts.
+      await fetch(GOOGLE_FORM_ACTION, {
         method: 'POST',
+        mode: 'no-cors',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(data).toString(),
+        body: payload.toString(),
       });
-      if (!response.ok) throw new Error('Netlify Forms responded ' + response.status);
-      setSavedPhone(String(data.get('phone') || ''));
+      setSavedPhone(phone);
       setStatus('success');
       form.reset();
     } catch (error) {
@@ -71,9 +130,8 @@ const EnquiryForm = () => {
 
   return (
     <div className="bg-white rounded-3xl border border-[#5D1528]/10 shadow-xl p-6 md:p-9">
-      <form name={FORM_NAME} method="POST" data-netlify="true" onSubmit={handleSubmit}>
-        <input type="hidden" name="form-name" value={FORM_NAME} />
-        <p className="hidden">
+      <form onSubmit={handleSubmit}>
+        <p className="hidden" aria-hidden="true">
           <label>
             Do not fill this out if you are a human:
             <input name="bot-field" tabIndex={-1} autoComplete="off" />
@@ -108,7 +166,7 @@ const EnquiryForm = () => {
               inputMode="tel"
               autoComplete="tel"
               pattern="[+0-9 ]{10,16}"
-              title="Enter a phone number with 10 to 15 digits"
+              title="Enter a 10-digit mobile number"
               placeholder="10-digit mobile number"
               className={fieldClass}
             />
@@ -129,19 +187,46 @@ const EnquiryForm = () => {
           </div>
 
           <div>
-            <label className={labelClass} htmlFor="grade">
+            <label className={labelClass} htmlFor="current-grade">
               Current grade
             </label>
-            <select id="grade" name="grade" required defaultValue="" className={fieldClass}>
+            <select id="current-grade" name="current-grade" required defaultValue="" className={fieldClass}>
               <option value="" disabled>
                 Select grade
               </option>
-              {['Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10'].map((grade) => (
-                <option key={grade} value={grade}>
-                  {grade}
+              {GRADES_NOW.map((grade) => (
+                <option key={grade.value} value={grade.value}>
+                  {grade.label}
                 </option>
               ))}
             </select>
+            <p className="text-xs text-gray-500 mt-1.5">The grade your child is in now. Classes run for Grade 6 to 10.</p>
+          </div>
+
+          <div>
+            <label className={labelClass} htmlFor="at-tgse">
+              Is your child at TGSE now?
+            </label>
+            <select id="at-tgse" name="at-tgse" required defaultValue="" className={fieldClass}>
+              <option value="" disabled>
+                Select
+              </option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+
+          <div>
+            <label className={labelClass} htmlFor="previous-school">
+              Previous school or coaching classes
+            </label>
+            <input
+              id="previous-school"
+              name="previous-school"
+              type="text"
+              placeholder="If not at TGSE"
+              className={fieldClass}
+            />
           </div>
         </div>
 
@@ -164,7 +249,7 @@ const EnquiryForm = () => {
 
         {status === 'error' && (
           <div role="alert" className="mt-4 rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
-            That did not go through. Please try again, or call{' '}
+            That did not go through. Please check the fields, or call{' '}
             <a href="tel:+919591043381" className="font-bold underline">
               95910 43381
             </a>
