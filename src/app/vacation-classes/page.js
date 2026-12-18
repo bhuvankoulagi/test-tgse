@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import PageHero from '@/components/shared/PageHero';
+import { REGISTRATION_FORM_URL } from '@/lib/registration';
 import {
   ProgramGlance,
   ProgramPillars,
@@ -25,15 +25,17 @@ export default function VacationClassesPage() {
           highlight="Classes"
           subtitle="Admissions open for Grade 6th to 10th. This summer, learn Skills, AI & Subjects, from 2 April to 24 May 2027, a total of 45 days."
         >
-          <Link
-            href="#register"
+          <a
+            href={REGISTRATION_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="bg-[#F3D03E] text-[#5D1528] font-bold py-3 px-8 rounded shadow-lg hover:bg-white hover:scale-105 transition-all duration-300 flex items-center gap-2"
           >
             Register Now
             <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
-          </Link>
+          </a>
         </PageHero>
 
         <ProgramGlance />
