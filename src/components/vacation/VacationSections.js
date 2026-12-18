@@ -391,7 +391,7 @@ const EnquirySection = () => (
       </h2>
       <Ornament />
       <p className="text-center text-gray-600 max-w-xl mx-auto mb-7 text-sm md:text-base">
-        Leave these four details and the admissions office will call you about seats, timings and
+        Leave these details and the admissions office will call you about seats, timings and
         fee. It takes a minute.
       </p>
 
