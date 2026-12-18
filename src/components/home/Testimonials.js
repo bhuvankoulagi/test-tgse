@@ -23,62 +23,70 @@ const testimonials = [
 
 const Testimonials = () => (
   // Background: Cream (#FDFBF7) with a subtle pattern overlay
-  <section className="relative bg-[#FDFBF7] py-24 px-8 overflow-hidden">
+  <section className="relative overflow-hidden bg-[#FDFBF7] px-5 py-16 sm:px-8 md:py-24">
 
     {/* Background Pattern: Faint Maroon Dots */}
     <div
-      className="absolute inset-0 opacity-[0.03]"
+      className="pointer-events-none absolute inset-0 opacity-[0.03]"
       style={{
         backgroundImage: 'radial-gradient(#5D1528 1px, transparent 1px)',
-        backgroundSize: '30px 30px'
+        backgroundSize: '28px 28px'
       }}
     ></div>
 
-    <div className="relative z-10 text-center mb-16">
-      <h3 className="animate-on-scroll text-4xl font-serif font-bold text-[#5D1528] mb-3">
+    <div className="relative z-10 mx-auto mb-10 max-w-3xl text-center md:mb-16">
+      <h3 className="animate-on-scroll mb-3 font-serif text-[1.9rem] font-bold leading-tight text-[#5D1528] sm:text-3xl md:text-4xl">
         What Our Community Says
       </h3>
-      <p className="animate-on-scroll text-gray-600 text-lg max-w-2xl mx-auto" style={{ animationDelay: '0.1s' }}>
+
+      {/* Small gold sparkle pair, a friendly school touch */}
+      <div className="mb-4 flex items-center justify-center gap-2">
+        <span className="h-1.5 w-1.5 rotate-45 bg-[#F3D03E]"></span>
+        <span className="h-2 w-2 rotate-45 bg-[#F3D03E]"></span>
+        <span className="h-1.5 w-1.5 rotate-45 bg-[#F3D03E]"></span>
+      </div>
+
+      <p className="animate-on-scroll mx-auto max-w-xl text-[0.95rem] leading-relaxed text-gray-600 sm:text-base md:text-lg" style={{ animationDelay: '0.1s' }}>
         Hear from parents and students who are proud to be part of the TGSE family.
       </p>
     </div>
 
     {/* Grid: Changed to 3 columns for better balance */}
-    <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+    <div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-3 md:gap-8">
       {testimonials.map((t, i) => (
         <div
           key={i}
-          className="animate-on-scroll bg-white p-10 rounded-2xl shadow-sm border border-gray-100 relative group hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+          className="animate-on-scroll group relative rounded-[1.5rem] border border-[#5D1528]/5 bg-white p-6 shadow-[0_6px_20px_rgba(93,21,40,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-8 md:p-10"
           style={{ animationDelay: `${0.2 + (i * 0.1)}s` }}
         >
-          {/* UPGRADE 1: Giant Quote Watermark (Absolute Position) */}
-          <div className="absolute top-4 right-8 text-9xl font-serif text-[#F3D03E]/10 select-none group-hover:text-[#F3D03E]/20 transition-colors">
+          {/* Giant Quote Watermark (Absolute Position) */}
+          <div className="absolute right-6 top-2 select-none font-serif text-7xl leading-none text-[#F3D03E]/15 transition-colors group-hover:text-[#F3D03E]/25 md:right-8 md:top-4 md:text-9xl">
             "
           </div>
 
           {/* Gold Stars */}
-          <div className="flex text-[#F3D03E] mb-6 text-xl gap-1 relative z-10">
+          <div className="relative z-10 mb-4 flex gap-1 text-base tracking-wide text-[#F3D03E] md:mb-6 md:text-xl">
             {'★★★★★'}
           </div>
 
           {/* Quote Text */}
-          <p className="italic text-gray-700 mb-8 text-lg leading-relaxed relative z-10">
+          <p className="relative z-10 mb-6 text-[0.98rem] italic leading-relaxed text-gray-700 sm:text-base md:mb-8 md:text-lg">
             "{t.quote}"
           </p>
 
-          {/* UPGRADE 2: User Profile Section */}
-          <div className="flex items-center gap-4 relative z-10">
+          {/* Profile Section */}
+          <div className="relative z-10 flex items-center gap-3 md:gap-4">
 
             {/* Avatar Placeholder: Circle with Initials */}
-            <div className="w-12 h-12 rounded-full bg-[#5D1528] flex items-center justify-center text-white font-bold text-sm shadow-md">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#5D1528] text-sm font-bold text-white shadow-md ring-2 ring-[#F3D03E]/40 md:h-12 md:w-12">
               {t.initials}
             </div>
 
             <div>
-              <h5 className="font-bold text-[#5D1528] text-lg leading-tight">
+              <h5 className="text-[1.05rem] font-bold leading-tight text-[#5D1528] md:text-lg">
                 {t.name}
               </h5>
-              <p className="text-xs text-gray-500 font-bold mt-1 uppercase tracking-wide">
+              <p className="mt-1 text-[11px] font-bold uppercase tracking-wide text-gray-500 md:text-xs">
                 {t.role}
               </p>
             </div>
