@@ -1,5 +1,4 @@
 import React from 'react';
-import { NAP } from '@/lib/seo';
 
 const ContactInfo = () => {
     return (
@@ -17,9 +16,9 @@ const ContactInfo = () => {
                     <div>
                         <h4 className="font-bold text-[#5D1528] text-lg">Visit Campus</h4>
                         <p className="text-gray-600">
-                            {NAP.name},<br />
-                            {NAP.street},<br />
-                            {NAP.city} {NAP.postalCode}, {NAP.region}
+                            The Global School Of Excellence,<br />
+                            Near Navalur bridge,<br />
+                            Tadasinakoppa, Dharwad- 580114
                         </p>
                     </div>
                 </div>
@@ -30,8 +29,8 @@ const ContactInfo = () => {
                     </div>
                     <div>
                         <h4 className="font-bold text-[#5D1528] text-lg">Call Us</h4>
-                        <p className="text-gray-600">{NAP.phoneDisplay}</p>
-                        <p className="text-gray-600">{NAP.phoneSecondDisplay}</p>
+                        <p className="text-gray-600">+91 98862 28821</p>
+                        <p className="text-gray-600">+91 98806 10767</p>
                     </div>
                 </div>
 
@@ -41,7 +40,7 @@ const ContactInfo = () => {
                     </div>
                     <div>
                         <h4 className="font-bold text-[#5D1528] text-lg">Email Us</h4>
-                        <p className="text-gray-600">{NAP.email}</p>
+                        <p className="text-gray-600">principal@tgse.org.in</p>
                     </div>
                 </div>
             </div>
