@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { REGISTRATION_FORM_URL } from '@/lib/registration';
 
 const VacationBanner = () => {
   return (
@@ -48,14 +49,22 @@ const VacationBanner = () => {
 
           {/* Right: CTA */}
           <div className="flex flex-col items-center gap-3 shrink-0">
-            <Link
-              href="/vacation-classes"
+            <a
+              href={REGISTRATION_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="bg-[#F3D03E] text-[#5D1528] font-bold py-3 px-8 rounded shadow-lg hover:bg-white hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap"
             >
-              See the Program
+              Register Now
               <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
+            </a>
+            <Link
+              href="/vacation-classes"
+              className="text-white text-sm font-bold underline underline-offset-4 decoration-[#F3D03E] hover:text-[#F3D03E] transition-colors"
+            >
+              See the Program
             </Link>
             <span className="text-white/70 text-xs tracking-wide">Timings &amp; fee on call</span>
           </div>
