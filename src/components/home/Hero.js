@@ -23,7 +23,7 @@ const Hero = () => {
             <span className="relative inline-flex rounded-full h-3 w-3 bg-[#F3D03E]"></span>
           </span>
           <span className="text-white text-xs md:text-sm font-medium tracking-wide">
-            Admissions Open for 2025-26
+            Admissions Open for 2026-27
           </span>
         </div>
 
