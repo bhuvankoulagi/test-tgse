@@ -3,7 +3,6 @@ import Footer from '@/components/layout/Footer';
 import {
   VacationHero,
   ProgramGlance,
-  ShortAnswer,
   SummerContrast,
   ProgramJourney,
   TakeHomeStrip,
@@ -15,21 +14,12 @@ import {
   SchoolStrip,
   MobileCtaBar,
 } from '@/components/vacation/VacationSections';
-import {
-  breadcrumbJsonLd,
-  pageMetadata,
-  vacationCourseJsonLd,
-  vacationFaqJsonLd,
-} from '@/lib/seo';
 
-export const metadata = pageMetadata({
-  title: 'Summer Vacation Classes in Dharwad | Class 6 to 10 | TGSE',
+export const metadata = {
+  title: 'Summer Vacation Classes 2027 | TGSE',
   description:
-    'Summer vacation classes in Dharwad for Class 6 to 10 at TGSE: 45 days from 2 April to 24 May 2027 covering Maths, Science, English, personality development and real-time AI projects.',
-  path: '/vacation-classes',
-  image: '/2.jpeg',
-  imageAlt: 'TGSE students presenting the soil profile model they built',
-});
+    'Admissions open for summer vacation classes at TGSE, Grade 6th to 10th. 2 April to 24 May 2027, 45 days of subjects, personality development and real-time projects with AI, on the TGSE campus in Dharwad.',
+};
 
 export default function VacationClassesPage() {
   return (
@@ -38,7 +28,6 @@ export default function VacationClassesPage() {
       <main className="flex-grow pt-20 pb-20 md:pb-0">
         <VacationHero />
         <ProgramGlance />
-        <ShortAnswer />
         <SummerContrast />
         <ProgramJourney />
         <TakeHomeStrip />
@@ -51,20 +40,6 @@ export default function VacationClassesPage() {
       </main>
       <Footer />
       <MobileCtaBar />
-
-      {/* The programme, the FAQ and the page's place in the site, as JSON-LD */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(vacationCourseJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(vacationFaqJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
     </div>
   );
 }
