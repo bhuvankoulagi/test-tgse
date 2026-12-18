@@ -1,6 +1,7 @@
 import Navbar from '@/components/layout/Navbar';
 import Hero from '@/components/home/Hero';
 import Stats from '@/components/home/Stats';
+import VacationBanner from '@/components/vacation/VacationBanner';
 import Features from '@/components/home/Features';
 import Experience from '@/components/home/Experience';
 import Testimonials from '@/components/home/Testimonials';
@@ -13,6 +14,7 @@ export default function LandingPage() {
       <Navbar />
       <main className="flex-grow">
         <Hero />
+        <VacationBanner />
         <Features />
         <Stats />
         <Experience />
