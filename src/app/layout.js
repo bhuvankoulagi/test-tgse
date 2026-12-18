@@ -1,4 +1,5 @@
 import { Playfair_Display, Lato } from 'next/font/google';
+import AdmissionsPopup from '@/components/shared/AdmissionsPopup';
 
 // 1. Configure the fonts
 const playfair = Playfair_Display({
@@ -79,6 +80,7 @@ export default function RootLayout({ children }) {
       {/* 3. Inject font variables into the body */}
       <body className={`antialiased ${playfair.variable} ${lato.variable}`}>
         {children}
+        <AdmissionsPopup />
       </body>
     </html>
   );
