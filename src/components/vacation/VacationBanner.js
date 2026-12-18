@@ -64,7 +64,7 @@ const VacationBanner = () => {
               href="/vacation-classes"
               className="text-white text-sm font-bold underline underline-offset-4 decoration-[#F3D03E] hover:text-[#F3D03E] transition-colors"
             >
-              See the summer vacation classes
+              See the Program
             </Link>
             <span className="text-white/70 text-xs tracking-wide">Timings &amp; fee on call</span>
           </div>
