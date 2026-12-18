@@ -11,19 +11,19 @@ import Footer from '@/components/layout/Footer';
 
 const moments = [
   {
-    src: '/home/campus-entrance%20(2).jpg',
+    src: '/home/campus-entrance.jpg',
     alt: 'Students and teachers at the flag hoisting in front of the TGSE entrance',
     tilt: 'sm:-rotate-2',
     wide: true,
   },
   {
-    src: '/home/celebration%20(2).jpg',
+    src: '/home/celebration.jpg',
     alt: 'Students in festive clothes celebrating with confetti in the school ground',
     tilt: 'sm:rotate-1',
     wide: false,
   },
   {
-    src: '/home/festive-day%20(2).jpg',
+    src: '/home/festive-day.jpg',
     alt: 'Children in colourful festive dress walking across the school ground',
     tilt: 'sm:-rotate-1',
     wide: false,
