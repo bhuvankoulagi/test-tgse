@@ -40,8 +40,7 @@ const ContactInfo = () => {
                     </div>
                     <div>
                         <h4 className="font-bold text-[#5D1528] text-lg">Email Us</h4>
-                        <p className="text-gray-600">admissions@tgse.edu.in</p>
-                        <p className="text-gray-600">info@tgse.edu.in</p>
+                        <p className="text-gray-600">principal@tgse.org.in</p>
                     </div>
                 </div>
             </div>
