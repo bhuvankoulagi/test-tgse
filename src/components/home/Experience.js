@@ -70,7 +70,7 @@ const Experience = () => (
       {/* 2. Main photo: the students together */}
       <div className="relative z-10 aspect-[4/3] overflow-hidden rounded-[1.5rem] border-[5px] border-white bg-gray-200 shadow-[0_18px_40px_rgba(93,21,40,0.22)] transition-transform duration-500 hover:scale-[1.01] md:rounded-[1.75rem] md:border-[6px]">
         <img
-          src="/home/students-group%20(2).jpg"
+          src="/home/students-group.jpg"
           alt="Students of all grades sitting together for a group photo in the school ground"
           className="h-full w-full object-cover saturate-[1.06] brightness-[1.02]"
         />
@@ -88,7 +88,7 @@ const Experience = () => (
       {/* 4. Small overlapping photo: certificate day, a pinned-photo touch */}
       <div className="tgse-sway absolute -bottom-2 right-0 z-20 hidden w-36 rotate-3 overflow-hidden rounded-2xl border-4 border-white shadow-xl sm:block md:-bottom-1 md:-right-2 md:w-44">
         <img
-          src="/home/certificate-day%20(2).jpg"
+          src="/home/certificate-day.jpg"
           alt="A teacher handing a certificate to a student at a school ceremony"
           className="aspect-[4/5] w-full object-cover"
         />
