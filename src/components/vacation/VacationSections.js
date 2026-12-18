@@ -1,4 +1,5 @@
 import React from 'react';
+import { REGISTRATION_FORM_URL } from '@/lib/registration';
 
 // Page sections for the summer vacation classes page.
 
@@ -229,9 +230,23 @@ const VacationRegister = () => (
         <div className="h-[1px] w-12 bg-[#F3D03E]"></div>
       </div>
 
-      <p className="animate-on-scroll text-gray-600 max-w-2xl mx-auto mb-14 text-center" style={{ animationDelay: '0.1s' }}>
-        Register by phone or WhatsApp. Call the admissions office for timings and fee.
+      <p className="animate-on-scroll text-gray-600 max-w-2xl mx-auto mb-8 text-center" style={{ animationDelay: '0.1s' }}>
+        Fill the application form online, or register by phone or WhatsApp. Call the admissions office for timings and fee.
       </p>
+
+      <div className="flex justify-center mb-14 animate-on-scroll" style={{ animationDelay: '0.15s' }}>
+        <a
+          href={REGISTRATION_FORM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-[#5D1528] text-white font-bold py-3.5 px-8 rounded shadow-lg hover:bg-[#F3D03E] hover:text-[#5D1528] hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2"
+        >
+          Fill the Application Form
+          <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
 
       <div className="grid md:grid-cols-3 gap-8">
 
@@ -276,11 +291,6 @@ const VacationRegister = () => (
             <li>
               <a href="mailto:principal@tgse.org.in" className="hover:text-[#5D1528] transition-colors break-all">
                 principal@tgse.org.in
-              </a>
-            </li>
-            <li>
-              <a href="mailto:director@tgse.org.in" className="hover:text-[#5D1528] transition-colors break-all">
-                director@tgse.org.in
               </a>
             </li>
           </ul>
