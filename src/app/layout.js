@@ -1,5 +1,6 @@
 import { Playfair_Display, Lato } from 'next/font/google';
 import AdmissionsPopup from '@/components/shared/AdmissionsPopup';
+import { organizationJsonLd, SITE_URL } from '@/lib/seo';
 
 // 1. Configure the fonts
 const playfair = Playfair_Display({
@@ -17,15 +18,31 @@ const lato = Lato({
 
 
 export const metadata = {
-  title: 'TGSE',
-  description: 'The Global School of Excellence',
+  metadataBase: new URL(SITE_URL),
+  title: 'The Global School of Excellence, Dharwad | TGSE',
+  description:
+    'The Global School of Excellence (TGSE) is a Karnataka State Board school in Dharwad for Grade 1 to 10, with admissions open for 2026-27 and summer vacation classes running 2 April to 24 May 2027.',
+  applicationName: 'TGSE',
+  openGraph: {
+    siteName: 'The Global School of Excellence',
+    locale: 'en_IN',
+    type: 'website',
+    images: [{ url: '/gallery/complete.jpeg' }],
+  },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <script src="https://cdn.tailwindcss.com"></script>
+
+        {/* The school itself, for search engines and answer engines */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
 
         {/* Your Existing Variables */}
         <style>{`

@@ -2,6 +2,15 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Contact from '@/components/contact/Contact';
 import PageHero from '@/components/shared/PageHero';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'Contact TGSE | School in Dharwad, Karnataka',
+  description:
+    'Contact The Global School of Excellence: Near Navalur bridge, Tadasinakoppa, Dharwad 580114, Karnataka. Call +91 98862 28821 or email principal@tgse.org.in.',
+  path: '/contact',
+  imageAlt: 'The Global School of Excellence campus, Dharwad',
+});
 
 export default function ContactPage() {
     return (
