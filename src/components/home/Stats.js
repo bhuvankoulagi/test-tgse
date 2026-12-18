@@ -1,41 +1,71 @@
 import React from 'react';
 
 const statItems = [
-  { label: 'Students Enrolled', value: '10,000+' },
-  { label: 'Years of Excellence', value: '30+' },
-  { label: 'Qualified Teachers', value: '50+' },
-  { label: 'Pass Rate', value: '100%' },
+  {
+    label: 'Students Enrolled',
+    value: '10,000+',
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" className="h-[18px] w-[18px] md:h-5 md:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Years of Excellence',
+    value: '30+',
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" className="h-[18px] w-[18px] md:h-5 md:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Qualified Teachers',
+    value: '50+',
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" className="h-[18px] w-[18px] md:h-5 md:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+        <path d="M6 12v5c3 0 6-3 6-7 0 4 3 7 6 7v-5" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Pass Rate',
+    value: '100%',
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" className="h-[18px] w-[18px] md:h-5 md:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="9" r="6" />
+        <path d="M8.5 14.5 7 22l5-3 5 3-1.5-7.5" />
+      </svg>
+    ),
+  },
 ];
 
 const Stats = () => (
-  // Container: Floats up (-mt-12) to bridge the Hero and Features
-  <div className="relative z-20 container mx-auto px-4 -mt-12 mb-12">
+  // Floats up (-mt) to bridge the Hero and Features, and stays two-up on a phone
+  <div className="relative z-20 mx-auto -mt-8 mb-10 w-full max-w-6xl px-4 sm:px-6 md:-mt-14 md:mb-16">
 
-    {/* DESIGN CHANGE: 
-       Instead of a grid of 4 distinct cards, we use ONE wide container.
-       - bg-[#5D1528]: Deep Maroon background
-       - rounded-3xl: Smooth corners (not boxy)
-       - shadow-2xl: Heavy shadow to make it 'pop' off the screen
-    */}
-    <div className="bg-[#5D1528] rounded-3xl shadow-[0_20px_50px_rgba(93,21,40,0.3)] p-6 md:p-10 border border-[#F3D03E]/30">
+    <div className="overflow-hidden rounded-[1.75rem] border border-[#F3D03E]/30 bg-[#5D1528] shadow-[0_18px_45px_rgba(93,21,40,0.28)] md:rounded-3xl">
 
-      {/* Inner Layout: 
-         - Uses 'divide' classes to create the lines between items automatically.
-         - On Mobile: Horizontal lines (divide-y)
-         - On Desktop: Vertical lines (divide-x)
-      */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-[#F3D03E]/20">
+      {/* Hairline gaps between the cells draw the dividers on every breakpoint */}
+      <div className="grid grid-cols-2 gap-px bg-[#F3D03E]/20 md:grid-cols-4">
 
         {statItems.map((stat, i) => (
-          <div key={i} className="flex flex-col items-center justify-center text-center px-4 group">
+          <div key={i} className="group flex flex-col items-center justify-center bg-[#5D1528] px-3 py-6 text-center md:px-6 md:py-9">
 
-            {/* The Number: Huge Gold Text */}
-            <span className="text-4xl md:text-5xl font-serif font-bold text-[#F3D03E] mb-2 group-hover:scale-110 transition-transform duration-300">
+            <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-[#F3D03E]/10 text-[#F3D03E] ring-1 ring-[#F3D03E]/25 transition-transform duration-300 group-hover:scale-110 md:mb-3 md:h-11 md:w-11">
+              {stat.icon}
+            </span>
+
+            <span className="font-serif text-[1.6rem] font-bold leading-none text-[#F3D03E] transition-transform duration-300 group-hover:scale-105 sm:text-4xl md:text-5xl">
               {stat.value}
             </span>
 
-            {/* The Label: Clean White Text */}
-            <span className="text-white/80 text-xs md:text-sm font-bold uppercase tracking-widest group-hover:text-white transition-colors">
+            <span className="mt-2 text-[10px] font-bold uppercase leading-tight tracking-[0.12em] text-white/75 transition-colors group-hover:text-white md:text-xs md:tracking-widest">
               {stat.label}
             </span>
 

@@ -2,6 +2,15 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import AboutUs from '@/components/about/AboutUs';
 import PageHero from '@/components/shared/PageHero';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'About TGSE, Dharwad | The Global School of Excellence',
+  description:
+    'About The Global School of Excellence in Dharwad: part of Excellent Group of Institutions, teaching Grade 1 to 10 on the Karnataka State Board, with small classes and a 30-year teaching legacy.',
+  path: '/about-us',
+  imageAlt: 'The Global School of Excellence, Dharwad',
+});
 
 export default function AboutPage() {
     return (
