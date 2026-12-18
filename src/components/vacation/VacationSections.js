@@ -1,5 +1,7 @@
 import React from 'react';
+import Link from 'next/link';
 import { REGISTRATION_FORM_URL } from '@/lib/registration';
+import { NAP, vacationFaqs, vacationShortAnswers } from '@/lib/seo';
 
 // Sections for the summer vacation classes page.
 // Every fact on this page comes from the school's own flyer and site.
@@ -63,17 +65,17 @@ const VacationHero = () => (
           className="animate-on-scroll text-3xl sm:text-4xl lg:text-6xl font-serif font-bold text-white leading-[1.1] mb-5 drop-shadow-lg"
           style={{ animationDelay: '0.15s' }}
         >
-          45 days that come back as{' '}
-          <span className="text-[#F3D03E]">marks, confidence and a real project.</span>
+          Summer vacation classes{' '}
+          <span className="text-[#F3D03E]">in Dharwad, for Class 6 to 10</span>
         </h1>
 
         <p
           className="animate-on-scroll text-white/90 text-base md:text-xl font-light leading-relaxed max-w-xl mx-auto md:mx-0 mb-8"
           style={{ animationDelay: '0.3s' }}
         >
-          This summer at TGSE, your child rebuilds Maths, Science and English, learns to hold a
-          stage, and builds a working AI project to show you at the end. Grade 6 to 10, 2 April to
-          24 May 2027.
+          45 days that come back as marks, confidence and a real project. From 2 April to 24 May
+          2027 on the TGSE campus in Dharwad, your child rebuilds Maths, Science and English,
+          learns to hold a stage, and builds a working AI project to show you at the end.
         </p>
 
         <div
@@ -115,7 +117,7 @@ const VacationHero = () => (
         <div className="absolute -inset-3 bg-[#F3D03E]/20 rounded-[2rem] rotate-2"></div>
         <img
           src="/2.jpeg"
-          alt="TGSE students presenting the soil profile model they built"
+          alt="Students presenting the soil profile model they built at TGSE, Dharwad"
           className="relative w-full h-[260px] sm:h-[340px] md:h-[460px] object-cover rounded-[1.75rem] border-4 border-white/15 shadow-2xl"
           loading="eager"
         />
@@ -134,7 +136,7 @@ const VacationHero = () => (
 
 const glanceItems = [
   { label: 'Days', value: '45' },
-  { label: 'Grade', value: '6th - 10th' },
+  { label: 'Classes', value: '6 to 10' },
   { label: 'Batch size', value: 'Small' },
   { label: 'Timings & fee', value: 'On call' },
 ];
@@ -167,7 +169,36 @@ const ProgramGlance = () => (
 );
 
 /* ------------------------------------------------------------------ */
-/* 3. The summer choice                                                */
+/* 3. The short answer (what an assistant should be able to quote)      */
+/* ------------------------------------------------------------------ */
+
+const ShortAnswer = () => (
+  <section className="bg-[#FDFBF7] pt-14 md:pt-20 px-6 md:px-8">
+    <div className="max-w-4xl mx-auto">
+      <h2 className="animate-on-scroll text-3xl md:text-4xl font-serif font-bold text-[#5D1528] text-center">
+        Summer vacation classes in Dharwad: the short answer
+      </h2>
+      <Ornament />
+
+      <dl className="animate-on-scroll mt-10 bg-white rounded-3xl border border-[#5D1528]/10 p-7 md:p-9 shadow-sm">
+        {vacationShortAnswers.map((item) => (
+          <div
+            key={item.term}
+            className="sm:grid sm:grid-cols-[170px_1fr] sm:gap-6 border-b border-[#5D1528]/10 pb-5 mb-5 last:border-0 last:pb-0 last:mb-0"
+          >
+            <dt className="text-[11px] font-bold uppercase tracking-widest text-[#5D1528]/60 mb-1 sm:mb-0 sm:pt-1">
+              {item.term}
+            </dt>
+            <dd className="text-gray-700 leading-relaxed">{item.answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+);
+
+/* ------------------------------------------------------------------ */
+/* 4. The summer choice                                                */
 /* ------------------------------------------------------------------ */
 
 const drifts = [
@@ -192,6 +223,7 @@ const SummerContrast = () => (
       <p className="animate-on-scroll text-gray-600 max-w-2xl mx-auto mb-12 text-center">
         Holidays can drift past in screens and late mornings. Or they can be the summer your child
         comes back different: steadier in class, louder on stage, and proud of something they made.
+        That is what these summer vacation classes in Dharwad are built for.
       </p>
 
       <div className="grid md:grid-cols-2 gap-6 md:gap-8">
@@ -284,7 +316,7 @@ const ProgramJourney = () => (
       <Ornament />
       <p className="animate-on-scroll text-gray-600 max-w-2xl mx-auto mb-14 text-center">
         Not three separate courses. One summer that builds: first the basics, then the voice, then
-        something real to show for it.
+        something real to show for it. Every part runs on the TGSE campus in Dharwad.
       </p>
 
       <div>
@@ -474,7 +506,7 @@ const BeyondClassroom = () => (
         <div className="relative overflow-hidden rounded-[1.75rem] shadow-xl">
           <img
             src="/gallery/IMG-20200204-WA0019.jpg"
-            alt="TGSE students working in the campus green lab with their teacher"
+            alt="Students working with their teacher in the TGSE campus green lab"
             className="w-full h-[260px] md:h-[420px] object-cover scale-[1.25]"
             loading="lazy"
           />
@@ -534,46 +566,13 @@ const PhotoStrip = () => (
 /* 8. FAQ                                                              */
 /* ------------------------------------------------------------------ */
 
-const faqs = [
-  {
-    q: 'Who can join?',
-    a: 'Students going into Grade 6 to Grade 10.',
-  },
-  {
-    q: 'When does it run?',
-    a: 'From 2 April to 24 May 2027, a total of 45 days.',
-  },
-  {
-    q: 'My child has never coded. Is that a problem?',
-    a: 'No. No prior coding is needed. The project and AI work starts from the basics.',
-  },
-  {
-    q: 'What are the timings and the fee?',
-    a: 'Call the admissions office on 95910 43381, 95380 01300, 98862 28821 or 98806 10767 and they will tell you the timings and the fee for your child.',
-  },
-  {
-    q: 'How does my child get to school?',
-    a: 'School bus transport is available. Ask the admissions office about the route for your area when you call.',
-  },
-  {
-    q: 'What will my child actually come home with?',
-    a: 'A working prototype they built, stage confidence from speaking in front of an audience, AI skills from the project work, and a certificate, presented on parent demo day.',
-  },
-  {
-    q: 'How do I register?',
-    a: 'Fill the online application form, or call or WhatsApp the admissions office. Seats are limited and batches are small.',
-  },
-  {
-    q: 'Where is it held?',
-    a: 'On the TGSE campus: Near Navalur bridge, Tadasinakoppa, Dharwad 580114.',
-  },
-];
+const faqs = vacationFaqs;
 
 const VacationFaq = () => (
   <section className="bg-white py-16 md:py-24 px-6 md:px-8">
     <div className="max-w-3xl mx-auto">
       <h2 className="animate-on-scroll text-3xl md:text-4xl font-serif font-bold text-[#5D1528] text-center">
-        Questions parents ask
+        Questions parents ask about vacation classes in Dharwad
       </h2>
       <Ornament />
 
@@ -661,7 +660,7 @@ const VacationRegister = () => (
   <section id="register" className="py-16 md:py-24 bg-[#FDFBF7] px-6 md:px-8">
     <div className="max-w-6xl mx-auto">
       <h2 className="animate-on-scroll text-3xl md:text-4xl font-serif font-bold text-[#5D1528] text-center">
-        Register for the summer
+        Register for summer vacation classes in Dharwad
       </h2>
       <Ornament />
 
@@ -735,9 +734,8 @@ const VacationRegister = () => (
           </div>
           <h3 className="font-serif font-bold text-[#5D1528] text-lg mb-4">Visit us</h3>
           <p className="text-gray-600 leading-relaxed">
-            Near Navalur bridge,<br />
-            Tadasinakoppa,<br />
-            Dharwad 580114
+            {NAP.street},<br />
+            {NAP.city} {NAP.postalCode}, {NAP.region}
           </p>
         </div>
       </div>
@@ -766,6 +764,23 @@ const SchoolStrip = () => (
       </h2>
       <p className="text-white/80 leading-relaxed">
         Excellent Group of Institutions, with 30+ years of teaching behind it.
+      </p>
+      <p className="text-white/60 text-sm mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <Link href="/about-us" className="underline underline-offset-4 hover:text-white transition-colors">
+          About TGSE
+        </Link>
+        <span aria-hidden="true">&middot;</span>
+        <Link href="/academics" className="underline underline-offset-4 hover:text-white transition-colors">
+          Academics at TGSE
+        </Link>
+        <span aria-hidden="true">&middot;</span>
+        <Link href="/admissions" className="underline underline-offset-4 hover:text-white transition-colors">
+          School admissions
+        </Link>
+        <span aria-hidden="true">&middot;</span>
+        <Link href="/contact" className="underline underline-offset-4 hover:text-white transition-colors">
+          Contact the campus
+        </Link>
       </p>
     </div>
   </section>
@@ -799,6 +814,7 @@ const MobileCtaBar = () => (
 export {
   VacationHero,
   ProgramGlance,
+  ShortAnswer,
   SummerContrast,
   ProgramJourney,
   TakeHomeStrip,
