@@ -1,4 +1,5 @@
 import { Playfair_Display, Lato } from 'next/font/google';
+import './globals.css';
 import AdmissionsPopup from '@/components/shared/AdmissionsPopup';
 import { organizationJsonLd, SITE_URL } from '@/lib/seo';
 
@@ -36,13 +37,14 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en-IN">
       <head>
-        <script src="https://cdn.tailwindcss.com"></script>
-
         {/* The school itself, for search engines and answer engines */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
+
+        {/* Anonymous page-load counter, no cookies */}
+        <script src="/tracker.js" defer></script>
 
         {/* Your Existing Variables */}
         <style>{`
@@ -67,31 +69,7 @@ export default function RootLayout({ children }) {
           }
         `}</style>
 
-        {/* Tailwind Configuration */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              tailwind.config = {
-                theme: {
-                  extend: {
-                    // 2. Register the fonts in Tailwind
-                    fontFamily: {
-                      serif: ['var(--font-playfair)', 'serif'],
-                      sans: ['var(--font-lato)', 'sans-serif'],
-                    },
-                    colors: {
-                      brand: {
-                        maroon: 'hsl(var(--maroon))',
-                        gold: 'hsl(var(--gold))',
-                        cream: '#FDFBF7',
-                      }
-                    }
-                  }
-                }
-              }
-            `
-          }}
-        />
+
       </head>
 
       {/* 3. Inject font variables into the body */}

@@ -11,6 +11,11 @@ export const SITE_NAME = 'The Global School of Excellence';
 // One name, address and phone for the whole site. The visible text in the
 // footer, the contact page and the vacation page imports these, so the page
 // copy and the structured data can never disagree.
+// The school's own Google Form is the only place an enquiry is captured.
+// Its responses are what the admissions office works from.
+export const GOOGLE_FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSdbkoBr8N_OoyAg3tZsMxZYLCvLWZ-njNumsbt9b17bWLJqcw/viewform';
+
 export const NAP = {
   name: 'The Global School of Excellence',
   street: 'Near Navalur Bridge, Tadasinakoppa',
@@ -91,7 +96,7 @@ export const vacationCourseJsonLd = {
   '@id': `${SITE_URL}/vacation-classes#course`,
   name: 'Summer Vacation Classes 2027, Class 6 to 10',
   description:
-    'A 45-day summer vacation programme in Dharwad for children going into Class 6 to 10: Maths, Science and English foundations, personality development, and real-time projects with AI, on the TGSE campus from 2 April to 24 May 2027.',
+    'A 45-day summer vacation and coaching programme in Dharwad for children going into Class 6 to 10: Maths, Science and English foundations, personality development, and real-time projects with AI, on the TGSE campus from 2 April to 24 May 2027.',
   url: `${SITE_URL}/vacation-classes`,
   inLanguage: 'en-IN',
   educationalLevel: 'Class 6 to 10',
@@ -138,11 +143,23 @@ export const breadcrumbJsonLd = {
 export const vacationFaqs = [
   {
     q: 'Who can join?',
-    a: 'Students going into Class 6 to Class 10.',
+    a: 'Students going into Grade 6 to Grade 10.',
   },
   {
     q: 'When does it run?',
     a: 'From 2 April to 24 May 2027, a total of 45 days.',
+  },
+  {
+    q: 'Where are the classes held?',
+    a: `On the TGSE campus at ${NAP.street}, ${NAP.city} ${NAP.postalCode}, ${NAP.region}.`,
+  },
+  {
+    q: 'Is this a summer coaching class or a holiday camp?',
+    a: 'It is a coaching class. The 45 days rebuild Maths, Science and English, then add stage speaking and a real project with AI. It runs on a school campus, not as a drop-in camp, and it ends with a parent demo day and a certificate.',
+  },
+  {
+    q: 'Do children come from Hubballi and the rest of the twin cities?',
+    a: 'The campus is in Dharwad, near Navalur Bridge on the Pune to Bengaluru road that links Dharwad and Hubballi, so it is the same road for families from Hubballi and the rest of the twin cities. The programme is open to students going into Class 6 to 10, and school bus transport is available. Call the admissions office on 95910 43381 and they will confirm a place and the stop nearest you.',
   },
   {
     q: 'My child has never coded. Is that a problem?',
@@ -157,16 +174,12 @@ export const vacationFaqs = [
     a: 'School bus transport is available. Ask the admissions office about the route for your area when you call.',
   },
   {
-    q: 'What will my child actually come home with?',
-    a: 'A working prototype they built, stage confidence from speaking in front of an audience, AI skills from the project work, and a certificate, presented on parent demo day.',
+    q: 'What will my child come home with?',
+    a: 'A working prototype they built, stage confidence, AI skills from the project work, and a certificate, presented on parent demo day.',
   },
   {
     q: 'How do I register?',
-    a: 'Fill the online application form, or call or WhatsApp the admissions office. Seats are limited and batches are small.',
-  },
-  {
-    q: 'Where is it held?',
-    a: 'On the TGSE campus: Near Navalur bridge, Tadasinakoppa, Dharwad 580114.',
+    a: 'Fill the enquiry form on this page, or call or WhatsApp the admissions office on 95910 43381. Seats are limited and batches are small.',
   },
 ];
 
@@ -174,7 +187,7 @@ export const vacationShortAnswers = [
   {
     term: 'What it is',
     answer:
-      'Summer vacation classes in Dharwad run for 45 days at The Global School of Excellence, covering Maths, Science and English, personality development, and real-time projects with AI.',
+      'Summer vacation classes in Dharwad, which most parents here call summer coaching classes, run for 45 days at The Global School of Excellence: Maths, Science and English rebuilt, personality development, and real-time projects with AI.',
   },
   {
     term: 'Who it is for',
@@ -196,7 +209,7 @@ export const vacationShortAnswers = [
   {
     term: 'How to register',
     answer:
-      'Fill the online application form, or call or WhatsApp the admissions office. Seats are limited and batches are small.',
+      'Fill the enquiry form on this page, or call or WhatsApp the admissions office on 95910 43381. Seats are limited and batches are small.',
   },
 ];
 
