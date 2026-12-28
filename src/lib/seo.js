@@ -187,7 +187,7 @@ export const vacationShortAnswers = [
   {
     term: 'What it is',
     answer:
-      'Summer vacation classes in Dharwad, which most parents here call summer coaching classes, run for 45 days at The Global School of Excellence: Maths, Science and English rebuilt, personality development, and real-time projects with AI.',
+      'Summer vacation classes in Dharwad, which most parents here call summer coaching classes, run for 45 days at TGSE, The Global School of Excellence, from 2 April to 24 May 2027, for students going into Class 6 to 10: Maths, Science and English rebuilt, personality development, and real-time projects with AI.',
   },
   {
     term: 'Who it is for',
@@ -223,3 +223,4 @@ export const vacationFaqJsonLd = {
     acceptedAnswer: { '@type': 'Answer', text: faq.a },
   })),
 };
+
