@@ -108,9 +108,10 @@ const LandingHero = () => (
           </h1>
 
           <p className="text-white/90 text-base md:text-lg font-light leading-relaxed max-w-xl mx-auto md:mx-0 mb-6 md:leading-7">
-            45 days that come back as marks, confidence and a real project. Maths, Science and
-            English rebuilt, a stage to speak on, and a working AI project your child builds and
-            shows you, on the TGSE campus in Dharwad. 2 April to 24 May 2027.
+            TGSE, The Global School of Excellence, runs summer vacation classes in Dharwad for
+            Class 6 to 10: 45 days from 2 April to 24 May 2027, with Maths, Science and English
+            rebuilt, a stage to speak on, and a working AI project your child builds and shows you,
+            on the campus at Tadasinakoppa.
           </p>
 
           <a
