@@ -4,6 +4,29 @@ import Footer from '@/components/layout/Footer';
 import PageHero from '@/components/shared/PageHero';
 import { pageMetadata, NAP } from '@/lib/seo';
 
+const faqs = [
+  {
+    q: 'Which board is TGSE?',
+    a: 'Karnataka State Board, teaching Grade 1 to 10.',
+  },
+  {
+    q: 'What classes does the school teach?',
+    a: 'Grade 1 to 10, split into primary (Grade 1 to 5) and high school (Grade 6 to 8 and beyond). The subject lists for each stage are on this page.',
+  },
+  {
+    q: 'What is the summer course?',
+    a: 'A 45-day course for students going into Class 6 to 10, from 2 April to 24 May 2027: Maths, Science and English foundations, personality development (stage speaking, communication, presentation), and a hands-on AI and robotics project.',
+  },
+  {
+    q: 'Who can join the summer course?',
+    a: 'Students going into Class 6, 7, 8, 9 or 10. No prior coding is needed for the project work.',
+  },
+  {
+    q: 'What does the summer course cost?',
+    a: `The fee and the batch timings are given by the admissions office on ${NAP.admissionsPhoneDisplay}. The school does not publish a fee online.`,
+  },
+];
+
 export const metadata = pageMetadata({
   title: 'Courses at TGSE, Dharwad | Grade 1 to 10 and Summer 2027',
   description:
@@ -165,8 +188,47 @@ export default function CoursesPage() {
             </div>
           </div>
         </section>
+        <section className="bg-[#FDFBF7] py-12 md:py-16 px-5 md:px-8">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-[#5D1528]">
+              Questions parents ask about the courses
+            </h2>
+            <div className="mt-6 divide-y divide-[#5D1528]/10 border-y border-[#5D1528]/10">
+              {faqs.map((faq) => (
+                <details key={faq.q} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-bold text-[#5D1528]">
+                    <span className="text-sm md:text-base">{faq.q}</span>
+                    <span className="shrink-0 w-7 h-7 rounded-full bg-[#5D1528]/5 text-[#5D1528] flex items-center justify-center group-open:bg-[#F3D03E] group-open:rotate-45 transition-all duration-300">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 5v14M5 12h14" />
+                      </svg>
+                    </span>
+                  </summary>
+                  <p className="pb-4 pr-8 text-sm md:text-base text-gray-600 leading-relaxed md:leading-6">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            '@id': 'https://tgse.org.in/courses#faq',
+            mainEntity: faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.q,
+              acceptedAnswer: { '@type': 'Answer', text: faq.a },
+            })),
+          }),
+        }}
+      />
     </div>
   );
 }
+
