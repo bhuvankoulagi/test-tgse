@@ -1,6 +1,7 @@
 import { Playfair_Display, Lato } from 'next/font/google';
 import './globals.css';
 import AdmissionsPopup from '@/components/shared/AdmissionsPopup';
+import WhatsAppButton from '@/components/shared/WhatsAppButton';
 import { organizationJsonLd, SITE_URL } from '@/lib/seo';
 
 // 1. Configure the fonts
@@ -76,6 +77,7 @@ export default function RootLayout({ children }) {
       <body className={`antialiased ${playfair.variable} ${lato.variable}`}>
         {children}
         <AdmissionsPopup />
+        <WhatsAppButton />
       </body>
     </html>
   );
