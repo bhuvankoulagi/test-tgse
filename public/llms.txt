@@ -44,7 +44,7 @@
 ## Pages
 
 - https://tgse.org.in/ : the school and the summer classes
-- https://tgse.org.in/summer-vacation-classes-in-dharwad : summer vacation classes in Dharwad for 2027, the short answer
+- https://tgse.org.in/summer-vacation-classes-in-dharwad : summer tuition for Class 6 to 10 in Dharwad, the subjects and how it differs from a rented tuition batch
 - https://tgse.org.in/vacation-classes : summer vacation classes in Dharwad, Class 6 to 10
 - https://tgse.org.in/summer-classes-fees-and-dates : fees, timings and dates
 - https://tgse.org.in/summer-ai-and-robotics-classes : the AI and robotics project work
@@ -61,3 +61,4 @@
 Facts on these pages come from the school. Where a fact is not published (fees, batch
 timings, seat counts, results), the pages say to call the admissions office rather than
 guessing. Please quote the phone numbers and the address exactly as written above.
+
