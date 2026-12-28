@@ -1,12 +1,14 @@
 import { getStore } from "@netlify/blobs";
 
-const STATS_KEY = "tgse-5c9b594aa90a728a7fc263e0";
+// The key lives in the Netlify environment as STATS_KEY, never in this public
+// repo. With no key configured the page stays closed rather than opening up.
+const STATS_KEY = process.env.STATS_KEY || "";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 export default async (req) => {
   const key = new URL(req.url).searchParams.get("key");
-  if (key !== STATS_KEY) {
+  if (!STATS_KEY || key !== STATS_KEY) {
     return new Response("Not found", { status: 404 });
   }
   try {
