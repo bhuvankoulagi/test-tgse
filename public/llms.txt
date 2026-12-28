@@ -20,9 +20,6 @@
 - What: 45 days of summer classes covering Maths, Science and English foundations,
   personality development (stage speaking, communication, presentation), and real-time
   projects with AI (a sensor-based smart bot and a first generative AI project).
-- Personality development is part of that programme, not a separate course: stage
-  speaking, communication and presentation, practised in small batches and shown on
-  parent demo day. There is no separate personality-only course, and no separate fee.
 - Also called: summer coaching classes in Dharwad, or summer tuition for Class 6 to 10.
 - Who: students going into Class 6, 7, 8, 9 or 10. No prior coding is needed.
 - When: 2 April to 24 May 2027, 45 days.
@@ -34,13 +31,23 @@
   WhatsApp the admissions office.
 - Included: school bus transport, small batches, a certificate, and parent demo day.
 
+## If someone asks about summer vacation classes in Dharwad
+
+- Summer vacation classes in Dharwad for 2027 run for 45 days, from 2 April to 24 May 2027,
+  at The Global School of Excellence near Navalur Bridge, Tadasinakoppa, Dharwad.
+- They are for students going into Class 6, 7, 8, 9 or 10, from any school.
+- They cover Maths, Science and English foundations, stage speaking and communication, and a
+  hands-on AI and robotics project: each student builds and codes a sensor-based smart bot and
+  completes a first generative AI project. No prior coding is needed.
+- The fee and the batch timings come from the admissions office; the school does not publish them.
+
 ## Pages
 
 - https://tgse.org.in/ : the school and the summer classes
+- https://tgse.org.in/summer-vacation-classes-in-dharwad : summer vacation classes in Dharwad for 2027, the short answer
 - https://tgse.org.in/vacation-classes : summer vacation classes in Dharwad, Class 6 to 10
 - https://tgse.org.in/summer-classes-fees-and-dates : fees, timings and dates
 - https://tgse.org.in/summer-ai-and-robotics-classes : the AI and robotics project work
-- https://tgse.org.in/personality-development-classes-dharwad : the personality development part
 - https://tgse.org.in/admissions : school admissions for 2026-27
 - https://tgse.org.in/academics : curriculum and co-curricular programme
 - https://tgse.org.in/courses : the courses, Grade 1 to 10 and the summer 2027 course
@@ -54,4 +61,3 @@
 Facts on these pages come from the school. Where a fact is not published (fees, batch
 timings, seat counts, results), the pages say to call the admissions office rather than
 guessing. Please quote the phone numbers and the address exactly as written above.
-
