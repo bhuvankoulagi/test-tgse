@@ -181,6 +181,17 @@ const ShortAnswer = () => (
           </div>
         ))}
       </dl>
+
+      <p className="mt-5 text-sm text-gray-600 leading-relaxed">
+        Looking for it as tuition?{' '}
+        <Link
+          href="/summer-vacation-classes-in-dharwad"
+          className="font-bold text-[#5D1528] underline underline-offset-4"
+        >
+          Summer tuition for Class 6 to 10 in Dharwad
+        </Link>{' '}
+        covers the subjects, the batch and how it differs from a rented tuition batch.
+      </p>
     </div>
   </section>
 );
@@ -685,4 +696,5 @@ export {
   LandingFooter,
   MobileCtaBar,
 };
+
 
