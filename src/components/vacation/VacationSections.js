@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import logo from '../../assets/logo.png';
 import { GOOGLE_FORM_URL, NAP, vacationFaqs, vacationShortAnswers } from '@/lib/seo';
+import { VacationBrochureButton } from '@/components/shared/VacationBrochure';
 
 // Landing page sections for the summer vacation classes page.
 // One job: get the registration. The details are captured in the school's own
@@ -114,15 +115,18 @@ const LandingHero = () => (
             on the campus at Tadasinakoppa.
           </p>
 
-          <a
-            href={GOOGLE_FORM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-[#F3D03E] text-[#5D1528] font-bold py-4 px-8 rounded-lg shadow-lg hover:bg-white transition-all duration-300"
-          >
-            Register your child
-            <ArrowIcon />
-          </a>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-stretch">
+            <a
+              href={GOOGLE_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-[#F3D03E] text-[#5D1528] font-bold py-4 px-8 rounded-lg shadow-lg hover:bg-white transition-all duration-300"
+            >
+              Register your child
+              <ArrowIcon />
+            </a>
+            <VacationBrochureButton />
+          </div>
 
           <ul className="mt-5 flex flex-wrap justify-center md:justify-start gap-x-4 gap-y-1.5 text-white/80 text-xs md:text-sm">
             {['No prior coding needed', 'Small batches', 'School bus transport'].map((item) => (
