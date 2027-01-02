@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { AnnualReportHeroLink } from '@/components/shared/AnnualReport';
+import { VacationBrochureHeroLink } from '@/components/shared/VacationBrochure';
 
 const Hero = () => {
   return (
@@ -40,7 +41,9 @@ const Hero = () => {
           tab at the right edge on wide screens, a small pill in the
           bottom-right corner on phones and tablets. */}
       <AnnualReportHeroLink variant="tab" />
+      <VacationBrochureHeroLink variant="tab" />
       <AnnualReportHeroLink variant="pill" />
+      <VacationBrochureHeroLink variant="pill" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-5 text-center sm:px-8">
 
